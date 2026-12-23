@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    # SQLite and the in-memory rate limiter need exactly one instance.
+    numInstances: 1
+    healthCheckPath: /api/health
+    envVars:
+      # Exact public URL, no trailing slash, e.g. https://twiggy-genie.onrender.com
+      # Browser requests are rejected with 403 if this does not match.
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_MIN_INTERVAL_MS
+        value: "7000"
+      - key: ENABLE_EVAL_TOKENS
+        value: "true"
+    # The free plan has no persistent disk: accounts and orders reset on restart.
+    # To keep them, switch to a paid plan and uncomment:
+    # disk:
+    #   name: twiggy-data
+    #   mountPath: /app/storage
+    #   sizeGB: 1
