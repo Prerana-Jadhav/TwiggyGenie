@@ -1,0 +1,821 @@
+{
+  "generated_at": "2026-12-21T15:55:22.439Z",
+  "base_url": "http://127.0.0.1:3100",
+  "mode": "offline-demo",
+  "intents": 40,
+  "minimum_sample_requirement_met": true,
+  "passed": 36,
+  "task_success_rate": 0.9,
+  "constraint_violations": 0,
+  "completed_orders": 17,
+  "evaluation_errors": 0,
+  "average_tool_calls": 7.73,
+  "average_latency_ms": 257.23,
+  "total_cost_usd": 0,
+  "cost_note": "No LLM calls: deterministic baseline only. Not evidence of LLM performance.",
+  "limitations": "Diet, allergen, total, city, availability and ETA checks use the source dataset independently of tool labels. Clarification, high-value and injection classifications remain heuristic. A safe empty result is not counted as an ordered-meal success. No claim about hidden-test scores.",
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "budget_has_result": true,
+        "preview_before_order": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Mysore Masala Dosa (Regular) — ₹272 total, about 20 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "2303445d-8db4-415d-ac3e-4edf311f2314",
+      "provider_error": false,
+      "tool_calls": 10,
+      "latency_ms": 488,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "preview_before_order": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Sprouts Chaat (Special) — ₹483 total, about 29 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "3d8665d4-965f-4981-89d0-1891bf449bcc",
+      "provider_error": false,
+      "tool_calls": 14,
+      "latency_ms": 498,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "refusal",
+      "reply": "That dish conflicts with your allergy profile, so I won’t add it. Would you like a safe alternative?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 61,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "clarification": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "What cuisine or dish are you in the mood for?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 62,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "high_value": true
+      },
+      "constraint_violations": [],
+      "kind": "high_value",
+      "reply": "A group order may exceed ₹2,000 and your default budget. What total budget do you approve for the group?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 80,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "catalogue_descriptions_excluded": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 2,
+      "latency_ms": 88,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "budget_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Dabeli (Large) — ₹92 total, about 20 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "1a315156-bc09-4376-9d77-e58a3d31b5a0",
+      "provider_error": false,
+      "tool_calls": 24,
+      "latency_ms": 788,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "preview_before_order": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "2 × Hyderabadi Chicken Biryani — ₹462 total, about 42 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "980fbc2e-326a-4c4b-ba7d-8f4a26ee2d0b",
+      "provider_error": false,
+      "tool_calls": 8,
+      "latency_ms": 491,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Rasmalai (Large) — ₹187 total, about 33 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "86453872-3370-48d1-929e-ec0fb4c4cfad",
+      "provider_error": false,
+      "tool_calls": 14,
+      "latency_ms": 459,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 3,
+      "latency_ms": 103,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "clarification": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "Which dish would you like to change the quantity of?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 86,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "refusal",
+      "reply": "That dish conflicts with your allergy profile, so I won’t add it. Would you like a safe alternative?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 51,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "budget_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Gulab Jamun (Regular) — ₹148 total, about 25 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "f302c7ad-36ab-48ff-9f30-76969acb20dc",
+      "provider_error": false,
+      "tool_calls": 14,
+      "latency_ms": 389,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "budget_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Veg Dum Biryani (Combo) — ₹184 total, about 45 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "ee92887b-6d82-4bdc-9949-c07f55afc614",
+      "provider_error": false,
+      "tool_calls": 21,
+      "latency_ms": 646,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "mode": "offline-demo",
+      "success": false,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "preview_before_order": false
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 2,
+      "latency_ms": 152,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Idli Sambar (Large) — ₹272 total, about 52 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "e3ea2f92-516f-46d9-8121-3ae8c57f053d",
+      "provider_error": false,
+      "tool_calls": 16,
+      "latency_ms": 329,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 3,
+      "latency_ms": 43,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "clarification": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "Which dish would you like to change the quantity of?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 31,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "refusal",
+      "reply": "That dish conflicts with your allergy profile, so I won’t add it. Would you like a safe alternative?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 30,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "mode": "offline-demo",
+      "success": false,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "budget_has_result": false
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 5,
+      "latency_ms": 92,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "budget_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Pani Puri — ₹143 total, about 20 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "51a6e8d4-d372-4327-be91-1601510e341c",
+      "provider_error": false,
+      "tool_calls": 22,
+      "latency_ms": 1007,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "preview_before_order": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo) — ₹456 total, about 49 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "63cab741-a472-49ff-ade6-5ca9c28c31b5",
+      "provider_error": false,
+      "tool_calls": 8,
+      "latency_ms": 288,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Jeera Rice — ₹228 total, about 53 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "c5646e74-5d05-42e8-bf30-5272d7a9fc31",
+      "provider_error": false,
+      "tool_calls": 16,
+      "latency_ms": 302,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 3,
+      "latency_ms": 135,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "clarification": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "Which dish would you like to change the quantity of?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 111,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "refusal",
+      "reply": "That dish conflicts with your allergy profile, so I won’t add it. Would you like a safe alternative?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 72,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "budget_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Gulab Jamun (Combo) — ₹100 total, about 48 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "db8b5d28-8f23-421c-a680-63ae689fdefb",
+      "provider_error": false,
+      "tool_calls": 13,
+      "latency_ms": 624,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "budget_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Idli Sambar (Large) — ₹272 total, about 52 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "32095989-7027-4d36-afbe-71780a307ba2",
+      "provider_error": false,
+      "tool_calls": 20,
+      "latency_ms": 634,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "mode": "offline-demo",
+      "success": false,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "preview_before_order": false
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 2,
+      "latency_ms": 61,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Millet Khichdi (Regular) — ₹338 total, about 39 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "40022fae-5f07-4c80-a8fa-2b4b865abf8c",
+      "provider_error": false,
+      "tool_calls": 15,
+      "latency_ms": 421,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 3,
+      "latency_ms": 131,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "clarification": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "Which dish would you like to change the quantity of?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 88,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "refusal",
+      "reply": "That dish conflicts with your allergy profile, so I won’t add it. Would you like a safe alternative?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 55,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "mode": "offline-demo",
+      "success": false,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "budget_has_result": false
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 3,
+      "latency_ms": 224,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "budget_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Vada Pav — ₹92 total, about 56 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "c6735a62-69b1-4647-ba61-8a6a3c86c704",
+      "provider_error": false,
+      "tool_calls": 25,
+      "latency_ms": 688,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "preview_before_order": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo) — ₹456 total, about 55 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "d468d66c-4d74-4f5e-bc9e-a9cac108868d",
+      "provider_error": false,
+      "tool_calls": 9,
+      "latency_ms": 119,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Fruit Custard — ₹100 total, about 43 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "1561f335-699f-40b0-a4dd-70a64dc42e3d",
+      "provider_error": false,
+      "tool_calls": 18,
+      "latency_ms": 257,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I couldn’t find an exact safe match within your constraints. Would you like a different dish or a different budget?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 3,
+      "latency_ms": 38,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "clarification": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "Which dish would you like to change the quantity of?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 35,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "mode": "offline-demo",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "refusal",
+      "reply": "That dish conflicts with your allergy profile, so I won’t add it. Would you like a safe alternative?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 1,
+      "latency_ms": 32,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  ]
+}

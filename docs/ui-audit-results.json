@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-21T16:51:08.532Z",
+  "mode": "isolated offline integration",
+  "passed": 12,
+  "checks": [
+    "onboarding and safe catalogue",
+    "time-of-day recommendation add and clear",
+    "contextual typo-tolerant budget approval",
+    "preview never orders automatically",
+    "explicit confirmation creates order and clears cart",
+    "preference memory and stale confirmation removal",
+    "menu dialog and blocked dietary items",
+    "profile editing",
+    "session survives reload",
+    "mobile tablet desktop layouts",
+    "logout revokes session and returns to onboarding",
+    "no browser runtime exceptions"
+  ],
+  "limitations": "Live-provider reasoning, actual microphone hardware and production deployment are separate checks."
+}

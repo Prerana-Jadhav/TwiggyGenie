@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-21T15:54:51.740Z",
+  "client": "Official MCP Inspector CLI",
+  "inspector_version": "2.20.0",
+  "endpoint": "http://127.0.0.1:3100/mcp",
+  "transport": "Streamable HTTP",
+  "required_tools_present": true,
+  "confirmation_flow_passed": true,
+  "replay_rejected": true,
+  "steps": [
+    {
+      "method": "tools/list",
+      "tool": null,
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "search_restaurants",
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "get_menu",
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "add_to_cart",
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "preview_order",
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "place_order",
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "place_order",
+      "is_error": true
+    },
+    {
+      "method": "tools/call",
+      "tool": "track_order",
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "cancel_order",
+      "is_error": false
+    }
+  ]
+}

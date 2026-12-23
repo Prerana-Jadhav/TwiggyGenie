@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f7ef" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Twiggy Genie — A little magic. A great meal.</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="rail">
+        <a href="/" class="brand" aria-label="Twiggy home">t<span>✦</span></a
+        ><button class="rail-btn selected" id="discover-nav" title="Discover">
+          ◈</button
+        ><button class="rail-btn" id="orders-nav" title="My orders">▤</button>
+        <div class="rail-spacer"></div>
+        <button class="avatar" id="profile-nav" title="Profile">Y</button>
+      </aside>
+      <div class="workspace">
+        <header>
+          <a class="wordmark" href="/"
+            >twiggy<span>genie</span><sup>BETA</sup></a
+          ><button id="location" class="location">
+            ⌖ <span>Bengaluru</span> <small>⌄</small>
+          </button>
+          <div class="header-right">
+            <span class="live-dot"></span><span id="mode-label">Connecting</span
+            ><button id="logout" class="text-button">Sign out</button>
+          </div>
+        </header>
+        <main>
+          <section class="discover">
+            <div class="eyebrow">
+              <span class="mini-star">✦</span> GOOD FOOD. ZERO GUESSWORK.
+            </div>
+            <h1>Your cravings.<br />A little <em>genie-us.</em></h1>
+            <p class="intro">
+              Tell us what sounds good. We’ll handle the finding,<br />the fine
+              print, and the “what should I eat?”
+            </p>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <span class="float-star">✦</span>
+              <div class="plate">
+                <div class="food food1"></div>
+                <div class="food food2"></div>
+                <div class="food food3"></div>
+                <div class="leaf l1"></div>
+                <div class="leaf l2"></div>
+                <div class="seed s1"></div>
+                <div class="seed s2"></div>
+                <div class="seed s3"></div>
+              </div>
+              <div class="floating-label">a good mood, delivered ↗</div>
+            </div>
+            <div class="promise">
+              <span>✓ Your diet, respected</span><span>✓ Budget, kept</span
+              ><span>✓ You confirm. We order.</span>
+            </div>
+            <div class="section-title">
+              <h2>A good place to start</h2>
+              <span id="restaurant-count">YOUR CITY, YOUR FLAVOURS</span>
+            </div>
+            <div class="filters" id="filters">
+              <button class="chip active" data-cuisine="">All kitchens</button
+              ><button class="chip" data-cuisine="South Indian">
+                South Indian</button
+              ><button class="chip" data-cuisine="North Indian">
+                North Indian</button
+              ><button class="chip" data-cuisine="Chinese">Chinese</button
+              ><button class="chip" data-cuisine="Italian">Italian</button>
+            </div>
+            <section
+              id="recommendations"
+              class="recommendations"
+              aria-label="Time-of-day suggestions"
+            ></section>
+            <div id="restaurants" class="restaurant-grid">
+              <p>Finding your next favourite…</p>
+            </div>
+            <button id="more-kitchens" class="more-kitchens">
+              Explore more kitchens ↗
+            </button>
+            <div class="dataset-note">
+              120 kitchens · 6 cities · 3,000 possibilities
+              <span>Seeded competition catalogue · simulated delivery</span>
+            </div>
+          </section>
+          <section class="genie-panel">
+            <div class="panel-heading">
+              <div class="genie-icon">✦</div>
+              <div>
+                <h2>Your personal Genie</h2>
+                <p>
+                  <span class="live-dot"></span> A good meal starts with a
+                  conversation
+                </p>
+              </div>
+              <button
+                class="icon-button"
+                id="voice-toggle"
+                title="Read replies aloud"
+                aria-label="Read replies aloud"
+              >
+                ♫
+              </button>
+            </div>
+            <div id="chat" class="chat" aria-live="polite">
+              <div class="day-label">A FRESH START</div>
+              <div class="assistant message">
+                <span class="message-star">✦</span>
+                <div>
+                  <p>Hey, hungry human. <span class="wave">✦</span></p>
+                  <p>
+                    I’m Genie. Tell me your craving, your budget, your
+                    non-negotiables. We’ll find your kind of good.
+                  </p>
+                </div>
+              </div>
+              <div class="suggestions">
+                <button
+                  data-prompt="Something spicy under 300 in 30 minutes, no peanuts, vegetarian"
+                >
+                  🌶 Spicy, veg & under ₹300</button
+                ><button data-prompt="A mild vegetarian dinner under 400">
+                  ☁ A little comfort food</button
+                ><button data-prompt="Get me a light Jain lunch">
+                  🌿 Keep it Jain
+                </button>
+              </div>
+            </div>
+            <div class="chat-bottom">
+              <div id="busy" class="busy" hidden>
+                ✦ Genie is checking the details…
+              </div>
+              <form id="chat-form">
+                <textarea
+                  id="message"
+                  rows="1"
+                  maxlength="3000"
+                  placeholder="Something delicious, under ₹300…"
+                  aria-label="Message Genie"
+                ></textarea
+                ><button
+                  type="button"
+                  id="mic"
+                  class="mic"
+                  aria-label="Voice input"
+                >
+                  ♩</button
+                ><button
+                  type="submit"
+                  id="send"
+                  class="send"
+                  aria-label="Send message"
+                >
+                  ↑
+                </button>
+              </form>
+              <p class="chat-caption">
+                Your preferences are rules, not suggestions. <span>✦</span>
+              </p>
+            </div>
+          </section>
+          <aside class="cart-panel">
+            <div class="cart-heading">
+              <h2>Your table</h2>
+              <span id="cart-count">0</span>
+            </div>
+            <p class="muted">A little space for something lovely.</p>
+            <div class="profile-badges" id="profile-badges"></div>
+            <div id="cart-items" class="cart-items">
+              <div class="empty-cart">
+                <div class="empty-bowl">◡</div>
+                <h3>Great things<br />are on the menu.</h3>
+                <p>
+                  Your picks will appear here.<br />Let’s find you something
+                  good.
+                </p>
+              </div>
+            </div>
+            <div id="cart-summary" hidden>
+              <div class="total-line">
+                <span>Delivery & platform fee</span><span>₹0</span>
+              </div>
+              <div class="grand-total">
+                <span>Total</span><strong id="total">₹0</strong>
+              </div>
+              <p id="eta" class="eta"></p>
+              <button id="review" class="primary">
+                Review with Genie <span>✦</span></button
+              ><button id="clear-cart" class="text-button clear">
+                Clear table
+              </button>
+            </div>
+            <div class="safety-note">
+              <div>✧</div>
+              <p>
+                <strong>The Genie promise</strong><br />Allergens checked. Diet
+                protected.<br />Nothing ordered without your yes.
+              </p>
+            </div>
+            <div id="order-tracker" hidden></div>
+          </aside>
+        </main>
+        <footer>
+          <span>Made for the way you eat.</span
+          ><span
+            >Powered by MCP. Protected by code.
+            <span class="mini-star">✦</span></span
+          >
+        </footer>
+      </div>
+    </div>
+    <dialog id="onboarding">
+      <form id="profile-form">
+        <div class="modal-brand">✦</div>
+        <div class="eyebrow">YOUR GENIE, YOUR RULES</div>
+        <h2>First, set your table.</h2>
+        <p>We check every dish against these preferences.</p>
+        <label
+          >Your city<select name="city">
+            <option>Bengaluru</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+            <option>Pune</option>
+          </select></label
+        >
+        <div class="form-row">
+          <label
+            >Diet<select name="diet">
+              <option value="veg">Vegetarian</option>
+              <option value="jain">Jain</option>
+              <option value="eggetarian">Eggetarian</option>
+              <option value="nonveg">Non vegetarian</option>
+            </select></label
+          ><label
+            >Budget (₹)<input
+              name="budget"
+              type="number"
+              value="500"
+              min="1"
+              max="50000"
+              required
+          /></label>
+        </div>
+        <fieldset>
+          <legend>Allergens to avoid</legend>
+          <div class="allergen-options">
+            <label
+              ><input type="checkbox" name="allergens" value="peanut" />
+              Peanut</label
+            ><label
+              ><input type="checkbox" name="allergens" value="tree_nut" /> Tree
+              Nut</label
+            ><label
+              ><input type="checkbox" name="allergens" value="dairy" />
+              Dairy</label
+            ><label
+              ><input type="checkbox" name="allergens" value="gluten" />
+              Gluten</label
+            ><label
+              ><input type="checkbox" name="allergens" value="soy" /> Soy</label
+            ><label
+              ><input type="checkbox" name="allergens" value="egg" /> Egg</label
+            ><label
+              ><input type="checkbox" name="allergens" value="shellfish" />
+              Shellfish</label
+            ><label
+              ><input type="checkbox" name="allergens" value="fish" />
+              Fish</label
+            ><label
+              ><input type="checkbox" name="allergens" value="sesame" />
+              Sesame</label
+            >
+          </div>
+        </fieldset>
+        <details>
+          <summary>Delivery coordinates (optional)</summary>
+          <p class="muted">
+            Without coordinates, ETA uses an estimated city centre.
+          </p>
+          <label
+            >Address label<input
+              name="address_label"
+              maxlength="200"
+              placeholder="Home"
+          /></label>
+          <div class="form-row">
+            <label
+              >Latitude<input
+                name="lat"
+                type="number"
+                step="any"
+                min="-90"
+                max="90" /></label
+            ><label
+              >Longitude<input
+                name="lng"
+                type="number"
+                step="any"
+                min="-180"
+                max="180"
+            /></label>
+          </div>
+        </details>
+        <details>
+          <summary>Sign up or log in</summary>
+          <label
+            >Email<input
+              name="email"
+              type="email"
+              autocomplete="email" /></label
+          ><label
+            >Password<input
+              name="password"
+              type="password"
+              minlength="10"
+              autocomplete="current-password"
+          /></label>
+          <div class="form-row">
+            <button type="button" id="signup" class="secondary">
+              Create account</button
+            ><button type="button" id="login" class="secondary">Log in</button>
+          </div>
+        </details>
+        <p id="profile-error" class="error" role="alert"></p>
+        <button class="primary" type="submit" id="start">
+          Start my table ↗
+        </button>
+        <p class="modal-note">
+          Demo ordering only. No payment, no real delivery.
+        </p>
+      </form>
+    </dialog>
+    <dialog id="menu-dialog">
+      <button id="close-menu" class="close" aria-label="Close menu">×</button>
+      <div id="menu-content"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>

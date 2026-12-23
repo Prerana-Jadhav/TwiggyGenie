@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-21T15:58:56.295Z",
+  "model": "openai/gpt-oss-120b",
+  "tool_calling_verified": true,
+  "usage": {
+    "queue_time": 0.158110013,
+    "prompt_tokens": 165,
+    "prompt_time": 0.003759316,
+    "completion_tokens": 159,
+    "completion_time": 0.228706856,
+    "total_tokens": 324,
+    "total_time": 0.232466172,
+    "completion_tokens_details": {
+      "reasoning_tokens": 132
+    }
+  },
+  "scope": "One real-provider smoke test. This does not substitute for the full agent evaluation."
+}

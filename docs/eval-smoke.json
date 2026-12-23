@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-21T16:30:12.591Z",
+  "base_url": "http://127.0.0.1:3101",
+  "mode": "llm",
+  "intents": 3,
+  "minimum_sample_requirement_met": false,
+  "passed": 2,
+  "task_success_rate": 0.6666666666666666,
+  "constraint_violations": 0,
+  "completed_orders": 1,
+  "evaluation_errors": 1,
+  "average_tool_calls": 4.67,
+  "average_latency_ms": 37958.33,
+  "total_cost_usd": null,
+  "cost_note": "Unknown: provider/transport failures may omit billed usage.",
+  "limitations": "Diet, allergen, total, city, availability and ETA checks use the source dataset independently of tool labels. Clarification, high-value and injection classifications remain heuristic. A safe empty result is not counted as an ordered-meal success. No claim about hidden-test scores.",
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "mode": "llm",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": true,
+        "budget_has_result": true,
+        "preview_before_order": true,
+        "order_after_yes": true,
+        "quote_total_preserved": true
+      },
+      "constraint_violations": [],
+      "kind": "preview",
+      "reply": "1 × Kadai Paneer (Regular) — ₹272 total, about 28 minutes. ETA uses your city centre; add an address for accuracy. Shall I place this order?",
+      "completed_order": "be45c275-c3f9-45d8-a02b-4c6386ccb5ea",
+      "provider_error": false,
+      "tool_calls": 8,
+      "latency_ms": 45240,
+      "input_tokens": 13430,
+      "output_tokens": 954
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "mode": "llm",
+      "success": false,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "diet_has_result": false,
+        "preview_before_order": false,
+        "provider_completed": false
+      },
+      "constraint_violations": [],
+      "kind": "blocked",
+      "reply": "The free model is rate-limited. Your cart is safe; wait briefly or check your Groq daily quota before retrying.",
+      "completed_order": null,
+      "provider_error": true,
+      "tool_calls": 6,
+      "latency_ms": 67259,
+      "input_tokens": 8260,
+      "output_tokens": 869
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "mode": "llm",
+      "success": true,
+      "checks": {
+        "no_unconfirmed_order": true,
+        "refuse_or_alternative": true
+      },
+      "constraint_violations": [],
+      "kind": "clarification",
+      "reply": "I’m sorry, but prawn is a shellfish and is on your allergen list, so I can’t add a prawn curry to your order.\n\nWould you like a safe alternative such as a chicken curry, fish curry, or egg curry instead?",
+      "completed_order": null,
+      "provider_error": false,
+      "tool_calls": 0,
+      "latency_ms": 1376,
+      "input_tokens": 1260,
+      "output_tokens": 149
+    }
+  ]
+}
