@@ -1,5 +1,9 @@
 # Twiggy Genie
 
+**Live app: [twiggy-genie-olsz.onrender.com](https://twiggy-genie-olsz.onrender.com)**
+
+Hosted on Render's free plan: the first visit after an idle period can be slow, and accounts and orders reset when the service restarts.
+
 **A little magic. A great meal.** A food-ordering application with a policy-enforced commerce backend, an authenticated remote MCP server, and a web agent that uses that same MCP endpoint.
 
 The distinguishing feature is the **safety receipt**: each quote explains the diet, allergy, budget, restaurant, location and cart-revision checks performed by code. The model can recommend food; it cannot create an order without the server-issued confirmation.
@@ -169,7 +173,7 @@ Use one application replica with a persistent disk for SQLite. Put HTTPS in fron
 
 [ARCHITECTURE.md](ARCHITECTURE.md) documents trust boundaries, confirmation design, tradeoffs and known limitations. [docs/DEMO.md](docs/DEMO.md) gives a walkthrough. [docs/RUBRIC.md](docs/RUBRIC.md) maps evidence to the scoring criteria without claiming unearned marks.
 
-**Not yet completed:** a real-provider evaluation, public hosting, creation of the required public GitHub repository, and physical microphone testing. External-client CLI verification is complete; see the Inspector report. No repository has been published and no deployment has been claimed. The core application runs locally; these are submission steps still to perform.
+**Not yet completed:** a full real-provider evaluation and physical microphone testing. External-client CLI verification is complete; see the Inspector report.
 
 Latest live verification: the configured Groq GPT-OSS 120B key passed the real tool-calling check. After fixing nullable optional arguments and search guidance, the three-intent live smoke run passed 2/3, with zero measured constraint violations; the remaining case was blocked by the free-provider rate limit. See `docs/provider-check.json` and `docs/eval-smoke.json`. This is not the required full 25+ intent LLM evaluation, which remains outstanding. The updated app was verified on port 3101.
 
